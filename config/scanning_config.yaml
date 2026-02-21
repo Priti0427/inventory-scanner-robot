@@ -1,0 +1,176 @@
+# Scanning Configuration
+# Parameters for barcode, RFID, and vision-based scanning
+
+# Barcode Scanning
+barcode:
+  enabled: true
+  
+  # Supported formats
+  formats:
+    - "EAN13"
+    - "EAN8"
+    - "UPCA"
+    - "UPCE"
+    - "CODE128"
+    - "CODE39"
+    - "QR"
+    - "DATAMATRIX"
+  
+  # Detection parameters
+  detection:
+    min_confidence: 0.7
+    max_distance: 2.0  # meters
+    scan_timeout: 5.0  # seconds per item
+    retry_count: 3
+  
+  # Image preprocessing
+  preprocessing:
+    grayscale: true
+    contrast_enhancement: true
+    noise_reduction: true
+    adaptive_threshold: true
+
+# QR Code Scanning
+qr_code:
+  enabled: true
+  
+  # Expected data format
+  data_format: "json"  # json, url, plain
+  
+  # Fields to extract
+  fields:
+    - "sku"
+    - "name"
+    - "quantity"
+    - "location"
+    - "expiry_date"
+
+# RFID Scanning
+rfid:
+  enabled: false
+  
+  # Reader settings
+  reader:
+    power_level: 20  # dBm
+    frequency: 915  # MHz (US) or 868 (EU)
+    
+  # Tag filtering
+  filtering:
+    rssi_threshold: -70  # dBm
+    read_count_threshold: 3
+
+# Vision-Based Counting
+vision_counting:
+  enabled: true
+  
+  # Object detection model
+  model:
+    type: "yolov8"
+    weights: "models/object_detection/inventory_yolov8.pt"
+    confidence_threshold: 0.5
+    nms_threshold: 0.4
+  
+  # Counting parameters
+  counting:
+    min_object_size: 20  # pixels
+    max_object_size: 500
+    overlap_threshold: 0.3
+
+# Shelf Analysis
+shelf_analysis:
+  enabled: true
+  
+  # Occupancy detection
+  occupancy:
+    empty_threshold: 0.1  # Less than 10% = empty
+    low_stock_threshold: 0.3  # Less than 30% = low stock
+    
+  # Shelf segmentation
+  segmentation:
+    detect_levels: true
+    detect_dividers: true
+    
+  # Planogram compliance (optional)
+  planogram:
+    enabled: false
+    reference_images_path: "data/planograms/"
+
+# OCR (Text Recognition)
+ocr:
+  enabled: true
+  
+  # Languages
+  languages: ["en"]
+  
+  # What to read
+  targets:
+    - "price_tags"
+    - "product_labels"
+    - "shelf_labels"
+    - "expiry_dates"
+  
+  # OCR model
+  model:
+    type: "easyocr"
+    gpu: true
+
+# Vision-Language Model (Advanced)
+vlm:
+  enabled: false  # Enable when ready for advanced features
+  
+  model:
+    name: "moondream2"
+    # name: "smolvlm"
+    
+  # Prompts for inventory analysis
+  prompts:
+    describe_shelf: "Describe what items are on this shelf."
+    count_items: "How many items are on this shelf?"
+    find_anomaly: "Is there anything unusual or misplaced on this shelf?"
+    identify_product: "What product is this?"
+
+# Anomaly Detection
+anomaly_detection:
+  enabled: true
+  
+  types:
+    - name: "missing_item"
+      description: "Expected item not found"
+      severity: "high"
+      
+    - name: "misplaced_item"
+      description: "Item in wrong location"
+      severity: "medium"
+      
+    - name: "low_stock"
+      description: "Stock below threshold"
+      severity: "low"
+      
+    - name: "damaged_item"
+      description: "Visible damage detected"
+      severity: "high"
+      
+    - name: "expired_item"
+      description: "Past expiry date"
+      severity: "critical"
+
+# Data Collection (for training)
+data_collection:
+  enabled: true
+  
+  # What to save
+  save:
+    raw_images: true
+    annotated_images: true
+    scan_results: true
+    
+  # Storage
+  storage:
+    path: "data/scans/"
+    format: "jpg"
+    quality: 85
+    
+  # Retention
+  retention:
+    days: 30
+    max_storage_gb: 50

@@ -1,0 +1,113 @@
+# Warehouse Configuration
+# Define your warehouse layout and inventory zones
+
+warehouse:
+  name: "Demo Warehouse"
+  
+  # Overall dimensions (meters)
+  dimensions:
+    length: 50.0
+    width: 30.0
+    height: 8.0
+  
+  # Grid resolution for mapping
+  grid:
+    resolution: 0.05  # meters per cell
+    origin:
+      x: 0.0
+      y: 0.0
+
+# Aisle Configuration
+aisles:
+  width: 2.5  # meters
+  count: 10
+  orientation: "horizontal"  # horizontal, vertical
+  
+  # Aisle definitions (can be auto-generated or manual)
+  layout:
+    - id: "A"
+      start: {x: 2.0, y: 0.0}
+      end: {x: 2.0, y: 28.0}
+    - id: "B"
+      start: {x: 7.0, y: 0.0}
+      end: {x: 7.0, y: 28.0}
+    # Add more aisles...
+
+# Shelf Configuration
+shelves:
+  default_height: 2.0  # meters
+  default_depth: 0.6
+  levels_per_shelf: 4
+  level_height: 0.5
+  
+  # Shelf zones
+  zones:
+    - name: "Zone A - Fast Moving"
+      priority: 1
+      scan_frequency: "daily"
+      aisles: ["A", "B"]
+      
+    - name: "Zone B - Medium Moving"
+      priority: 2
+      scan_frequency: "weekly"
+      aisles: ["C", "D", "E"]
+      
+    - name: "Zone C - Slow Moving"
+      priority: 3
+      scan_frequency: "monthly"
+      aisles: ["F", "G", "H", "I", "J"]
+
+# Inventory Categories
+inventory:
+  categories:
+    - name: "Electronics"
+      barcode_prefix: "EL"
+      typical_size: "small"
+      
+    - name: "Clothing"
+      barcode_prefix: "CL"
+      typical_size: "medium"
+      
+    - name: "Furniture"
+      barcode_prefix: "FU"
+      typical_size: "large"
+
+# Navigation Zones
+navigation:
+  # Areas where robot can travel
+  allowed_zones:
+    - type: "aisle"
+      all: true
+    - type: "staging_area"
+      location: {x: 25.0, y: 1.0, width: 10.0, height: 3.0}
+  
+  # Areas to avoid
+  restricted_zones:
+    - name: "Loading Dock"
+      location: {x: 0.0, y: 0.0, width: 5.0, height: 5.0}
+    - name: "Office Area"
+      location: {x: 45.0, y: 25.0, width: 5.0, height: 5.0}
+  
+  # Charging station location
+  charging_station:
+    location: {x: 1.0, y: 1.0}
+    orientation: 0  # degrees
+
+# Scanning Parameters
+scanning:
+  # When to scan
+  schedule:
+    enabled: true
+    start_time: "22:00"  # After hours
+    end_time: "06:00"
+    days: ["monday", "wednesday", "friday"]
+  
+  # How to scan
+  strategy: "zone_priority"  # zone_priority, sequential, random
+  
+  # Scan behavior
+  behavior:
+    pause_for_humans: true
+    human_detection_distance: 2.0  # meters
+    rescan_on_anomaly: true
+    photo_on_anomaly: true

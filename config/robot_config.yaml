@@ -1,0 +1,97 @@
+# Robot Hardware Configuration
+# Modify based on your actual hardware
+
+robot:
+  name: "InventoryBot-001"
+  type: "differential_drive"  # differential_drive, mecanum, ackermann
+  
+  # Physical dimensions (meters)
+  dimensions:
+    length: 0.4
+    width: 0.3
+    height: 0.5
+    wheel_radius: 0.05
+    wheel_base: 0.25
+
+  # Motion limits
+  motion:
+    max_linear_velocity: 0.5  # m/s
+    max_angular_velocity: 1.0  # rad/s
+    max_acceleration: 0.3  # m/s^2
+
+# Camera Configuration
+camera:
+  type: "usb"  # usb, picamera, realsense, oak-d
+  device_id: 0
+  resolution:
+    width: 1280
+    height: 720
+  fps: 30
+  
+  # Camera mounting position relative to robot center
+  mount:
+    x: 0.15  # Forward offset (meters)
+    y: 0.0   # Lateral offset
+    z: 0.4   # Height
+    pitch: -15  # Degrees, tilted down to see shelves
+
+# LiDAR Configuration (optional)
+lidar:
+  enabled: false
+  type: "rplidar_a1"  # rplidar_a1, rplidar_a2, ydlidar
+  port: "/dev/ttyUSB0"
+  baudrate: 115200
+  scan_frequency: 10  # Hz
+  range_min: 0.15  # meters
+  range_max: 12.0
+
+# Barcode Scanner
+barcode_scanner:
+  type: "camera"  # camera, dedicated_scanner
+  # If using dedicated scanner:
+  # port: "/dev/ttyUSB1"
+  # baudrate: 9600
+
+# RFID Reader (optional)
+rfid:
+  enabled: false
+  type: "rc522"  # rc522, pn532
+  # port: "/dev/spidev0.0"
+
+# Motor Controller
+motors:
+  type: "arduino"  # arduino, l298n, roboclaw, odrive
+  port: "/dev/ttyACM0"
+  baudrate: 115200
+  
+  # Motor specifications
+  left_motor:
+    pin_forward: 5
+    pin_backward: 6
+    pin_enable: 9
+    encoder_pin_a: 2
+    encoder_pin_b: 3
+    ticks_per_revolution: 360
+    
+  right_motor:
+    pin_forward: 7
+    pin_backward: 8
+    pin_enable: 10
+    encoder_pin_a: 18
+    encoder_pin_b: 19
+    ticks_per_revolution: 360
+
+# Power Management
+power:
+  battery_type: "lipo"  # lipo, li-ion, lead_acid
+  voltage_nominal: 11.1  # Volts
+  capacity_mah: 5000
+  low_voltage_threshold: 10.0
+  critical_voltage_threshold: 9.5
+
+# Compute Platform
+compute:
+  platform: "desktop"  # desktop, raspberry_pi, jetson_nano, jetson_orin
+  # GPU acceleration
+  use_gpu: true
+  gpu_memory_fraction: 0.5
